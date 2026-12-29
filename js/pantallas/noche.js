@@ -30,7 +30,7 @@
             await g.a(caja, { y: caja.alto + 30 }, { ms: 280, curva: 'salida' });
             await EP.rituales.amanecer();
             EP.gestos.bloquear(false);
-            if (capa.isConnected) C().ir('encargo', {}, 'fundido');
+            if (capa.isConnected) C().ir(C().taller(), {}, 'fundido');
           }
         });
         const caja = me.caja = C().panel(capa, { ancho, x: (m.ancho - ancho) / 2, abajo: m.abajo + 8, clase: 'p-dialogo p-buenas', semilla: 41 },

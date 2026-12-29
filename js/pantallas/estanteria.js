@@ -5,7 +5,6 @@
   const el = EP.el;
   const T = () => EP.datos.textos;
   const C = () => EP.curso;
-  const ESTACIONES = ['otono', 'invierno', 'primavera', 'verano'];
   let S = null;
 
   function aviso(capa, texto) {
@@ -118,10 +117,10 @@
       const ancho = Math.max(apretada ? 34 : 44, Math.min(60, Math.floor((alto - 34) / 1.28)));
       if (apretada) capa.classList.add('p-apretada');
       const hueco = (W - 16) / 5;
-      const filas = ESTACIONES.map((est, k) => {
+      const filas = C().TRIMESTRES.map((est, k) => {
         const fila = el('div', { class: 'p-tramo', style: { top: desde + k * alto, height: alto, width: W } });
         const base = alto - (apretada ? 13 : 19);
-        fila.append(el('p', { class: 'p-estacion', text: T().estanteria.estaciones[est], style: { top: Math.max(apretada ? 7 : 0, base - ancho * 1.28 - (apretada ? 18 : 22)) } }));
+        fila.append(el('p', { class: 'p-estacion', text: T().trimestres.nombres[est] + ' · ' + EP.texto(T().trimestres.cuenta, { n: C().hechasDe(est), total: C().deTrimestre(est).length }), style: { top: Math.max(apretada ? 7 : 0, base - ancho * 1.28 - (apretada ? 18 : 22)) } }));
         fila.append(C().situa(C().tabla(W, 3 + k), 0, base - 3));
         const frascos = [];
         EP.datos.recetas.filter((r) => r.estacion === est).forEach((rec, i) => {
@@ -154,7 +153,7 @@
       });
 
       const yb = H - m.abajo - 56;
-      const volver = S.volver = C().boton(T().estanteria.volver, { tipo: dos ? 'suave' : 'principal', ancho: W - 32 - 128 - 8, alto: 48, al: () => { if (!S.carta) C().ir('encargo', {}, 'fundido'); } });
+      const volver = S.volver = C().boton(T().estanteria.volver, { tipo: dos ? 'suave' : 'principal', ancho: W - 32 - 128 - 8, alto: 48, al: () => { if (!S.carta) C().ir(C().taller(), {}, 'fundido'); } });
       C().situa(volver, 14, yb);
       capa.append(volver);
       const may = mayores(capa, W - 14 - 128, yb, 128);

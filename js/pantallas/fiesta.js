@@ -139,7 +139,7 @@
         const salen = clientes(capa, g, m, true, sitios);
         d.caja.style.clipPath = 'inset(0px 0px 100% 0px)';
         capa.querySelectorAll('.p-rollo').forEach((r) => g.pose(r, { op: 0 }));
-        const boton = C().boton(T().fiesta.seguir, { ancho: Math.min(m.ancho - 24, 346), al: () => C().ir('encargo', {}, 'fundido') });
+        const boton = C().boton(T().fiesta.seguir, { ancho: Math.min(m.ancho - 24, 346), al: () => C().ir(C().taller(), {}, 'fundido') });
         if (m.ancho < 380) boton.classList.add('p-juntos');
         C().situa(boton, (m.ancho - Math.min(m.ancho - 24, 346)) / 2, botonArriba(m));
         capa.append(boton);

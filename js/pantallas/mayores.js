@@ -23,7 +23,7 @@
       const codigo = el('p', { class: 'p-codigo', text: C().codigo() });
       const zona = el('div', { class: 'p-zona-codigo' });
       const tengo = bot(M.tengo, () => {
-        const campo = el('input', { type: 'text', class: 'p-campo', maxlength: 9, autocomplete: 'off', autocorrect: 'off', autocapitalize: 'characters', spellcheck: 'false', aria: { label: M.tengo }, placeholder: 'ABC-DEF' });
+        const campo = el('input', { type: 'text', class: 'p-campo', maxlength: 14, autocomplete: 'off', autocorrect: 'off', autocapitalize: 'characters', spellcheck: 'false', aria: { label: M.tengo }, placeholder: 'ABC-DEF-GHJ' });
         const nota = el('p', { class: 'p-nota', role: 'status' });
         const ok = bot(M.recuperar, () => {
           const c = C().leeCodigo(campo.value);
@@ -41,11 +41,14 @@
       bloque(el('h2', { text: M.codigo }), codigo, zona);
 
       const lista = el('div', {});
-      for (const r of EP.datos.recetas) {
+      for (const est of C().TRIMESTRES) {
+        lista.append(el('h3', { class: 'p-practica-trimestre', text: T().trimestres.nombres[est] }));
+        for (const r of C().deTrimestre(est)) {
         const c = EP.datos.contenidos[r.id];
         lista.append(el('div', { class: 'p-practica' + (e.hechas[r.id] ? ' p-hecha' : '') },
           el('h3', {}, EP.frascos.crear(r.frasco, { tam: 30, color: r.color, fantasma: !e.hechas[r.id] }).el, el('span', { text: r.titulo })),
           el('ul', {}, ASIGNATURAS.map((a) => el('li', { text: c[a] })))));
+        }
       }
       bloque(el('h2', { text: M.practica }), lista);
 

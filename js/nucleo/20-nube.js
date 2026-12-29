@@ -8,7 +8,7 @@
   const n = (s) => (s && s.hechas ? Object.keys(s.hechas).length : 0);
   // gana la que se empezo de cero mas tarde; entre iguales, la que tiene mas pociones hechas
   const gana = (a, b) => (a.desde || 0) - (b.desde || 0) || n(a) - n(b);
-  const copia = (s) => JSON.parse(JSON.stringify({ v: 1, hechas: s.hechas, actual: s.actual, espera: s.espera, fin: s.fin, desde: s.desde || 0 }));
+  const copia = (s) => JSON.parse(JSON.stringify({ v: 1, hechas: s.hechas, actual: s.actual, espera: s.espera, fin: s.fin, desde: s.desde || 0, trimestre: s.trimestre || '', aparte: s.aparte || {}, repasa: !!s.repasa }));
 
   async function lee() {
     const usa = window.claude && window.claude.use;

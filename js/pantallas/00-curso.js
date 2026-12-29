@@ -12,12 +12,52 @@
   const hoy = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
   const hechas = (e = estado()) => EP.datos.recetas.filter((r) => e.hechas[r.id]).length;
   const todas = () => hechas() >= EP.datos.recetas.length;
-  // la siguiente sin hacer; con las veinte hechas, la menos preparada y mas antigua
-  function proxima() {
+  // ---------------------------------------------------------------- trimestres: cada uno es una estacion de las recetas
+  const TRIMESTRES = ['otono', 'invierno', 'primavera', 'verano'];
+  const deTrimestre = (est) => EP.datos.recetas.filter((r) => r.estacion === est);
+  const hechasDe = (est) => deTrimestre(est).filter((r) => estado().hechas[r.id]).length;
+  const completo = (est) => hechasDe(est) >= deTrimestre(est).length;
+  // una partida de antes de los trimestres sigue donde estaba
+  function trimestre() {
     const e = estado();
-    const nueva = EP.datos.recetas.find((r) => !e.hechas[r.id]);
+    if (TRIMESTRES.includes(e.trimestre)) return e.trimestre;
+    const r = (e.actual && receta(e.actual.receta)) || EP.datos.recetas.find((x) => !e.hechas[x.id]);
+    return r ? r.estacion : TRIMESTRES[0];
+  }
+  // el del calendario escolar, para senalarlo; no obliga a nada
+  function deHoy(mes = new Date().getMonth()) { return mes >= 8 ? 'otono' : mes <= 2 ? 'invierno' : mes <= 5 ? 'primavera' : 'verano'; }
+  // cambiar de trimestre guarda aparte la pocion a medias de cada uno
+  function elegir(est) {
+    EP.almacen.guardar((s) => {
+      const suya = s.actual && receta(s.actual.receta);
+      if (!suya || suya.estacion !== est) {
+        for (const x of [s.actual, s.espera]) {
+          const r = x && receta(x.receta);
+          if (r && x.etapa > 0 && !s.hechas[r.id]) s.aparte[r.estacion] = x;
+        }
+        const a = s.aparte[est], r = a && receta(a.receta);
+        s.actual = r && r.estacion === est && !s.hechas[r.id] ? a : null;
+        s.espera = null;
+      }
+      delete s.aparte[est];
+      s.trimestre = est;
+      s.repasa = completo(est);
+      s.dormido = false;
+    });
+  }
+  // hay que elegir al empezar y al completar un trimestre, salvo si se ha vuelto a el para repasar
+  function porElegir() {
+    const e = estado();
+    if (e.actual || todas()) return false;
+    return e.trimestre ? completo(e.trimestre) && !e.repasa : !hechas();
+  }
+  const taller = () => (porElegir() ? 'trimestres' : 'encargo');
+  // la siguiente sin hacer del trimestre; si esta completo, la menos preparada y mas antigua
+  function proxima() {
+    const e = estado(), suyas = deTrimestre(trimestre());
+    const nueva = suyas.find((r) => !e.hechas[r.id]);
     if (nueva) return nueva;
-    return EP.datos.recetas.slice().sort((a, b) => e.hechas[a.id].veces - e.hechas[b.id].veces || String(e.hechas[a.id].dia).localeCompare(String(e.hechas[b.id].dia)))[0];
+    return suyas.sort((a, b) => e.hechas[a.id].veces - e.hechas[b.id].veces || String(e.hechas[a.id].dia).localeCompare(String(e.hechas[b.id].dia)))[0];
   }
   const vecesDe = (id) => (estado().hechas[id] ? estado().hechas[id].veces : 0);
   // la pocion que esta encima de la mesa, este empezada o no
@@ -51,31 +91,40 @@
   // ---------------------------------------------------------------- codigo de recuperacion (plan 7.12)
   const LETRAS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   const suma = (v) => (Math.imul(v + 0x2F1, 0x9E3779B1) ^ Math.imul(v ^ 0x155, 0x85EBCA6B)) >>> 12;
+  // nueve letras: 20 pociones, trimestre, etapa y fin (25 bits) y su suma (20 bits). Las de seis, de antes, se siguen leyendo.
   function codigo() {
-    const e = estado(), n = hechas();
-    const sig = EP.datos.recetas[n];
-    const a = [e.actual, e.espera].find((x) => x && sig && x.receta === sig.id);
-    const cabeza = (1 << 8) | (n << 3) | ((a ? Math.min(3, a.etapa) : 0) << 1) | (e.fin ? 1 : 0);
+    const e = estado(), sig = proxima();
+    const a = !e.hechas[sig.id] && [e.actual, e.espera].find((x) => x && x.receta === sig.id);
+    let cabeza = 0;
+    EP.datos.recetas.forEach((r, i) => { if (e.hechas[r.id]) cabeza |= 1 << i; });
+    cabeza |= (TRIMESTRES.indexOf(trimestre()) << 20) | ((a ? Math.min(3, a.etapa) : 0) << 22) | ((e.fin ? 1 : 0) << 24);
     const v = cabeza * 1048576 + suma(cabeza);
     let s = '';
-    for (let i = 5; i >= 0; i--) s += LETRAS[Math.floor(v / 32 ** i) % 32];
-    return s.slice(0, 3) + '-' + s.slice(3);
+    for (let i = 8; i >= 0; i--) s += LETRAS[Math.floor(v / 32 ** i) % 32];
+    return s.match(/.../g).join('-');
   }
   function leeCodigo(texto) {
     const s = String(texto).toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-    if (s.length !== 6 || [...s].some((c) => !LETRAS.includes(c))) return null;
-    const v = [...s].reduce((t, c) => t * 32 + LETRAS.indexOf(c), 0);
-    const cabeza = Math.floor(v / 1048576), n = (cabeza >> 3) & 31;
-    if (cabeza >> 8 !== 1 || v % 1048576 !== suma(cabeza) || n > EP.datos.recetas.length) return null;
-    return { n, etapa: (cabeza >> 1) & 3, fin: !!(cabeza & 1) };
+    if ((s.length !== 6 && s.length !== 9) || [...s].some((c) => !LETRAS.includes(c))) return null;
+    const v = [...s].reduce((t, c) => t * 32 + LETRAS.indexOf(c), 0), R = EP.datos.recetas;
+    const cabeza = Math.floor(v / 1048576);
+    if (v % 1048576 !== suma(cabeza)) return null;
+    if (s.length === 9) {
+      const ids = R.filter((r, i) => cabeza >> i & 1).map((r) => r.id);
+      return { ids, n: ids.length, trimestre: TRIMESTRES[cabeza >> 20 & 3], etapa: cabeza >> 22 & 3, fin: !!(cabeza >> 24 & 1) };
+    }
+    const n = (cabeza >> 3) & 31;
+    if (cabeza >> 8 !== 1 || n > R.length) return null;
+    return { ids: R.slice(0, n).map((r) => r.id), n, trimestre: n && n < R.length ? R[n].estacion : '', etapa: (cabeza >> 1) & 3, fin: !!(cabeza & 1) };
   }
   function recupera(c) {
     EP.almacen.guardar((s) => {
       s.hechas = {};
-      for (const r of EP.datos.recetas.slice(0, c.n)) s.hechas[r.id] = { veces: 1, dia: hoy() };
-      const sig = EP.datos.recetas[c.n];
-      s.actual = sig && c.etapa ? { receta: sig.id, variante: 0, etapa: c.etapa } : null;
-      s.espera = null; s.dormido = false; s.fin = c.fin; s.desde = Date.now();
+      for (const id of c.ids) s.hechas[id] = { veces: 1, dia: hoy() };
+      s.actual = null; s.espera = null; s.aparte = {}; s.trimestre = c.trimestre; s.repasa = false;
+      const sig = proxima();
+      if (c.etapa && !s.hechas[sig.id]) s.actual = { receta: sig.id, variante: 0, etapa: c.etapa };
+      s.dormido = false; s.fin = c.fin; s.desde = Date.now();
     });
   }
 
@@ -244,6 +293,7 @@
     EP.viga.ocultar();
     const antes = hechas();
     EP.almacen.guardar((s) => {
+      s.trimestre = trimestre();
       const h = s.hechas[rec.id] || { veces: 0, dia: '' };
       s.hechas[rec.id] = { veces: h.veces + 1, dia: hoy() };
       s.actual = s.espera && s.espera.receta !== rec.id ? s.espera : null;
@@ -262,7 +312,7 @@
     EP.capas.transicion.replaceChildren();
     EP.capas.aviso.querySelectorAll('.ep-burp, .ep-como, .ep-aviso-pista').forEach((x) => x.remove());
     EP.gestos.liberar();
-    return ir('encargo', {}, 'fundido');
+    return ir(taller(), {}, 'fundido');
   }
 
   // la pantalla vacia que hay debajo de una etapa y de sus rituales
@@ -305,7 +355,7 @@
   }
 
   EP.curso = {
-    receta, hoy, hechas, todas, proxima, actual, vecesDe, entrada, lineas, repetir, codigo, leeCodigo, recupera, deCero,
+    receta, hoy, hechas, todas, TRIMESTRES, deTrimestre, hechasDe, completo, trimestre, deHoy, elegir, porElegir, taller, proxima, actual, vecesDe, entrada, lineas, repetir, codigo, leeCodigo, recupera, deCero,
     panel, boton, situa, sube, letras, titulo, retrato, campana, tabla, escena, tapada, ir, preparar, alTaller, empezar, sonar
   };
 })();

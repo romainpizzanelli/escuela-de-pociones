@@ -10,7 +10,7 @@
   function destino() {
     const e = EP.almacen.estado;
     if (C().todas() && !e.fin) return 'fiesta';
-    return e.dormido ? 'noche' : 'encargo';
+    return e.dormido ? 'noche' : C().taller();
   }
 
   let caja = null, boton = null;
@@ -30,21 +30,18 @@
   }
   // quien vuelve elige: seguir con su partida o empezar otra
   function menu(capa, g) {
-    const V = T().vuelta, n = C().hechas(), total = EP.datos.recetas.length;
+    const V = T().vuelta, tri = C().trimestre(), n = C().hechasDe(tri), total = C().deTrimestre(tri).length;
     boton = bot(V.continuar, 'principal', 7, () => { C().sonar('campanita'); C().ir(destino(), { llegada: true }, 'fundido'); });
     const nueva = () => pon(capa, g, aviso(capa, g));
     const labo = () => { C().sonar('campanita'); C().ir('labo', {}, 'fundido'); };
     const m = EP.medidas();
-    let abajo = [bot(EP.datos.labo.textos.titulo, 'lila', 11, labo), bot(V.nueva, 'suave', 19, nueva)];
-    // en un movil bajo los dos comparten fila
-    if (m.alto - m.arriba - m.abajo < 600) {
-      const ancho = Math.min(m.ancho - 24, 420) - 44 - 8;
-      const mitad = (texto, tipo, semilla, parte, al) => C().boton(texto, { tipo, semilla, ancho: Math.floor(ancho * parte), al: () => { EP.sonido.desbloquear(); al(); } });
-      abajo = [el('div', { class: 'p-fila p-juntos' }, mitad(EP.datos.labo.textos.titulo, 'lila', 11, 0.47, labo), mitad(V.nueva, 'suave', 19, 0.53, nueva))];
-    }
+    const elige = () => { C().sonar('campanita'); C().ir('trimestres', {}, 'fundido'); };
+    const ancho = Math.min(m.ancho - 24, 420) - 44 - 8;
+    const mitad = (texto, semilla, parte, al) => C().boton(texto, { tipo: 'lila', semilla, ancho: Math.floor(ancho * parte), al: () => { EP.sonido.desbloquear(); al(); } });
+    const abajo = [el('div', { class: 'p-fila p-juntos' }, mitad(T().trimestres.corto, 15, 0.47, elige), mitad(EP.datos.labo.textos.titulo, 11, 0.53, labo)), bot(V.nueva, 'suave', 19, nueva)];
     return [
       el('p', { class: 'p-lema', text: V.hola.replace('{nombre}', EP.almacen.estado.nombre) }),
-      el('p', { class: 'p-cuenta', text: (n === 1 ? V.una : V.pociones).replace('{n}', n).replace('{total}', total) }),
+      el('p', { class: 'p-cuenta', text: V.cuenta.replace('{trimestre}', T().trimestres.nombres[tri]).replace('{n}', n).replace('{total}', total) }),
       boton,
       ...abajo
     ];

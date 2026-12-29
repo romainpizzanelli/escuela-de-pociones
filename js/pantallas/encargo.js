@@ -40,6 +40,13 @@
       const titulo = C().titulo(capa, { quieto: true });
       const campana = C().campana(capa);
 
+      // el trimestre en el que esta; tocarlo lleva a elegir otro
+      const tri = C().trimestre(), xT = Math.max(Math.round(m.ancho * 0.405) - 2, 142), anchoT = Math.min(172, m.ancho - xT - 6);
+      const chapa = el('button', { type: 'button', class: 'p-chapa', aria: { label: T().trimestres.nombres[tri] + '. ' + T().trimestres.cambiar }, style: { left: xT, top: titulo.offsetTop + titulo.offsetHeight + 4, width: anchoT, height: 44 } },
+        EP.ui.parche({ ancho: anchoT, alto: 44, relleno: 'lila', semilla: 23, costura: null, borde: 2.4 }), el('span', { text: T().trimestres.nombres[tri] }));
+      EP.gestos.tocar(chapa, () => C().ir('trimestres', {}, 'fundido'));
+      capa.append(chapa);
+
       const ancho = Math.min(m.ancho - 24, 420), dentro = ancho - 44;
       const grupos = [];
       const retrato = C().retrato(cliente.dibujo, m.corta ? 64 : 76);
@@ -95,7 +102,7 @@
         capa.append(e1);
         C().sube(e1, { dy: -20, g, espera: 500, curva: 'gelatina' });
       }
-      E.fuera = [titulo, campana];
+      E.fuera = [titulo, campana, chapa];
       if (EP.labo && EP.labo.entrada) E.fuera.push(EP.labo.entrada(capa, { arriba: m.arriba + (C().hechas() > 0 ? 76 : 8), g }));
     },
     salir(a) {

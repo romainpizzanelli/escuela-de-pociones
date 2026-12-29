@@ -106,7 +106,7 @@
       const segunda = e.hoy.dia === C().hoy() && e.hoy.n >= 2;
       const botones = [];
       const otro = ult ? C().boton(T().encargo.seguir, { ancho: Math.min(W - 44, 346), alto: s.h1, al: () => C().ir('fiesta', {}, 'fundido') })
-        : C().boton(T().final.otro, { tipo: segunda ? 'suave' : 'principal', ancho: s.baja ? (W - 44) / 2 : Math.min(W - 44, 346), alto: s.h1, al: () => C().ir('encargo', {}, 'hoja') });
+        : C().boton(C().porElegir() ? T().trimestres.otro : T().final.otro, { tipo: segunda ? 'suave' : 'principal', ancho: s.baja ? (W - 44) / 2 : Math.min(W - 44, 346), alto: s.h1, al: () => C().ir(C().taller(), {}, 'hoja') });
       botones.push(otro);
       if (!ult) {
         const manana = C().boton(T().final.manana, { tipo: segunda ? 'principal' : 'suave', semilla: 19, ancho: s.baja ? (W - 44) / 2 : Math.min(W - 44, 346), alto: s.baja ? s.h1 : s.h2, al: () => { EP.almacen.guardar((x) => { x.dormido = true; }); C().ir('noche', { buenas: true }, 'fundido'); } });

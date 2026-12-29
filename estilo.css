@@ -916,10 +916,26 @@ html.ep-reducido .ep-cliente.r-cerrado, html.ep-reducido .ep-cliente.r-medio, ht
 }
 #juego .p-hoja button { touch-action: pan-y !important; }
 .p-conjunto { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#juego .p-apretada > .ep-boton .ep-boton-texto { font-size: 18px; padding: 0 2px; white-space: nowrap; }
 .p-apretada .p-estacion { font-size: 14px; line-height: 17px; }
 #juego .p-juntos .ep-boton-texto { font-size: 18px; padding: 0 2px; white-space: nowrap; }
 .p-frasco-boton { display: flex !important; justify-content: center; }
 .p-frasco-boton > .ep-frasco { flex: none; }
+
+/* trimestres */
+#juego .p-trimestre { position: absolute; display: block; }
+.p-trimestre > .ep-parche, .p-chapa > .ep-parche { position: absolute; left: 0; top: 0; }
+.p-trimestre-dibujo, .p-trimestre-nombre, .p-trimestre-cuenta { position: absolute; }
+.p-trimestre-nombre { font-weight: 700; font-size: 21px; line-height: 26px; white-space: nowrap; }
+.p-trimestre-cuenta { text-align: center; font-size: 17px; line-height: 26px; color: var(--ciruela); white-space: nowrap; }
+.p-trimestre-ahora { position: absolute; right: 14px; top: -9px; padding: 0 10px; font-weight: 700; font-size: 15px; line-height: 22px; color: var(--papel); background: var(--ciruela); border-radius: 11px; }
+#juego .p-chapa { position: absolute; display: flex; align-items: center; justify-content: center; }
+.p-chapa > span { position: relative; font-weight: 700; font-size: 17px; white-space: nowrap; }
+.p-practica-trimestre { margin: 18px 0 10px; font: 700 24px/1.1 'Almendra', serif; text-align: center; }
+@media (max-width: 340px) {
+  #juego .p-estanteria > .ep-boton .ep-boton-texto { font-size: 17px; padding: 0 2px; white-space: nowrap; }
+  #juego .p-dialogo .p-juntos .ep-boton-texto { font-size: 17px; }
+}
 
 /* mec-balanza.css */
 .m-balanza-svg { display: block; overflow: visible; pointer-events: none; }

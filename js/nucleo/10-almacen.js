@@ -4,7 +4,7 @@
   const EP = window.EP = window.EP || {};
   const CLAVE = 'escuela-pociones:v1';
   const nuevo = () => ({ v: 1, nombre: '', sonido: true, hechas: {}, actual: null, vistas: [], hoy: { dia: '', n: 0 }, fin: false,
-    espera: null, dormido: false, desde: 0, labo: { hallados: {}, vistos: [], ultimos: [] } });
+    espera: null, dormido: false, desde: 0, trimestre: '', aparte: {}, repasa: false, labo: { hallados: {}, vistos: [], ultimos: [] } });
   let estado = nuevo(), tipo = 'memoria', forzado = false, caja = null;
   const oyentes = [];
 
@@ -15,6 +15,7 @@
     if (!b.hechas || typeof b.hechas !== 'object') b.hechas = {};
     if (!Array.isArray(b.vistas)) b.vistas = [];
     if (!b.hoy || typeof b.hoy !== 'object') b.hoy = { dia: '', n: 0 };
+    if (!b.aparte || typeof b.aparte !== 'object' || Array.isArray(b.aparte)) b.aparte = {};
     // el laboratorio: un objeto con un objeto y dos listas, se haya guardado lo que se haya guardado
     const objeto = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
     const l = objeto(b.labo) ? b.labo : {};

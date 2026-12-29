@@ -49,6 +49,7 @@
         EP.almacen.guardar((s) => {
           s.hechas = r.hechas; s.actual = r.actual || null; s.espera = r.espera || null;
           s.fin = !!r.fin; s.desde = r.desde || 0; s.dormido = false;
+          s.trimestre = r.trimestre || ''; s.aparte = r.aparte || {}; s.repasa = !!r.repasa;
         });
         const p = EP.pantallaActual();
         if (p && (p.id === 'encargo' || p.id === 'estanteria')) EP.curso.ir(p.id, {}, 'fundido');
