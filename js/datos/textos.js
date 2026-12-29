@@ -19,7 +19,7 @@ EP.datos.textos = {
     otra_vez: 'Preparar otra vez', cerrar: 'Cerrar', volver: 'Volver al taller', sin_hacer: 'Esta poción todavía no está hecha.' },
   noche: { dormido: 'Ya es de noche en la escuela. Mañana habrá más encargos.', buenas: 'Buenas noches, {nombre}.', vela: 'Encender la vela' },
   fiesta: { titulo: '¡Todas las pociones!', diploma: 'La Escuela de pociones entrega este diploma a', maestra: 'maestra de pociones', firma: 'Firmado: Simón, el sapo', ver: 'Ver el diploma', seguir: 'Seguir preparando pociones' },
-  pausa: { titulo: 'Pausa', seguir: 'Seguir', sonido_si: 'Sonido: sí', sonido_no: 'Sonido: no', taller: 'Volver al taller' },
+  pausa: { titulo: 'Pausa', seguir: 'Seguir', sonido_si: 'Sonido: sí', sonido_no: 'Sonido: no', musica_si: 'Música: sí', musica_no: 'Música: no', taller: 'Volver al taller' },
   gira: 'Gira el teléfono.',
   mayores: { titulo: 'Para mayores', abrir: 'Mantén pulsado dos segundos.', practica: 'Lo que se practica en cada poción',
     guardado_local: 'El progreso se guarda solo en este dispositivo.',

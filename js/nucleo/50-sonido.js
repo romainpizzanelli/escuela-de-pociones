@@ -1,4 +1,4 @@
-// Sonido (plan 7.10): todo calculado con WebAudio, sin ficheros, sin musica y sin voz. Bajo y corto.
+// Sonido (plan 7.10): todo calculado con WebAudio, sin ficheros y sin voz (la musica, en 55-musica.js). Bajo y corto.
 // Nunca lanza: sin audio, o con el sonido apagado, no pasa nada.
 (() => {
   'use strict';
@@ -131,6 +131,7 @@
 
   function activo(si) {
     if (si !== undefined && EP.almacen) EP.almacen.guardar((e) => { e.sonido = !!si; });
+    if (si !== undefined && EP.musica) EP.musica.ajusta();
     return !EP.almacen || !EP.almacen.estado || EP.almacen.estado.sonido !== false;
   }
 
@@ -164,7 +165,12 @@
           s.connect(ctx.destination);
           s.start(0);
         }
+        if (EP.musica) EP.musica.conecta(ctx);
       } catch (e) { ctx = null; }
+    },
+    // con el juego escondido no suena nada; al volver, si el telefono no deja, lo abre el primer toque
+    dormir(si) {
+      try { const r = ctx && (si ? ctx.suspend() : ctx.resume()); if (r && r.catch) r.catch(() => {}); } catch (e) { /* nada */ }
     },
     nombres: Object.keys(SONIDOS),
     // el laboratorio anade los suyos con las mismas piezas

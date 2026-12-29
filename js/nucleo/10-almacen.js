@@ -3,7 +3,7 @@
   'use strict';
   const EP = window.EP = window.EP || {};
   const CLAVE = 'escuela-pociones:v1';
-  const nuevo = () => ({ v: 1, nombre: '', sonido: true, hechas: {}, actual: null, vistas: [], hoy: { dia: '', n: 0 }, fin: false,
+  const nuevo = () => ({ v: 1, nombre: '', sonido: true, musica: true, hechas: {}, actual: null, vistas: [], hoy: { dia: '', n: 0 }, fin: false,
     espera: null, dormido: false, desde: 0, trimestre: '', aparte: {}, repasa: false, labo: { hallados: {}, vistos: [], ultimos: [] } });
   let estado = nuevo(), tipo = 'memoria', forzado = false, caja = null;
   const oyentes = [];

@@ -130,9 +130,9 @@
 
   // borra la partida; el sonido se queda como estaba
   function deCero() {
-    const sonido = estado().sonido !== false;
+    const sonido = estado().sonido !== false, musica = estado().musica !== false;
     EP.almacen.borrar();
-    EP.almacen.guardar((s) => { s.sonido = sonido; s.desde = Date.now(); });
+    EP.almacen.guardar((s) => { s.sonido = sonido; s.musica = musica; s.desde = Date.now(); });
   }
 
   // ---------------------------------------------------------------- piezas de pantalla
@@ -227,7 +227,7 @@
 
   // ---------------------------------------------------------------- el recorrido
   let turno = 0;
-  const ir = (id, datos, transicion) => { turno++; return EP.ir(id, datos, { transicion }); };
+  const ir = (id, datos, transicion) => { turno++; EP.musica.nivel(id === 'labo' || id === 'teatro' ? 0.5 : 1); return EP.ir(id, datos, { transicion }); };
 
   // la linea por hacer se levanta de la pagina y va hasta donde estara el enunciado
   function alzaLinea(fila) {
@@ -258,10 +258,12 @@
       if (!pagina) { const sube1 = alzaLinea(fila); await Promise.all([sube1, EP.ir('curso', { fondo, rec, k: n / 4 }, { transicion: 'fundido' })]); }
       EP.gestos.bloquear(false);
       if (!vivo()) return;
+      EP.musica.nivel(0.5);
       const hecha = EP.etapa.abrir({ receta: rec, asignatura: asig, variante, indice: n });
       // la pagina de la etapa es la de la receta: se funde encima, sin quedarse en blanco, y la receta se cambia debajo
       if (pagina) { await EP.anim.espera(320); if (!vivo()) return; await EP.ir('curso', { fondo: 'papel' }, { transicion: 'ninguna' }); }
       await hecha;
+      if (vivo()) EP.musica.nivel(1);
       if (!vivo()) return;
       EP.almacen.guardar((s) => { s.actual = { receta: rec.id, variante, etapa: n + 1 }; });
       await revela(rec, n / 4);

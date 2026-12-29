@@ -19,6 +19,7 @@
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     const oculta = (si) => {
       EP.anim.pausa(si);
+      EP.sonido.dormir(si);
       document.documentElement.classList.toggle('ep-oculta', si);
       if (EP.escena) EP.escena.pausa(si || !!document.querySelector('.ep-fondo-papel, .ep-fondo-pagina, .ep-fondo-caldero, .p-papel:not([style*="opacity: 0"])'));
     };

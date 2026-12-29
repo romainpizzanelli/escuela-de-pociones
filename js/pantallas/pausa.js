@@ -23,22 +23,27 @@
     const velo = el('div', { class: 'p-velo' });
     raiz.append(velo);
     EP.capas.aviso.append(raiz);
+    const rotuloM = () => (EP.musica.activa() ? T().musica_si : T().musica_no);
+    const pinta = () => {
+      sonido.texto(rotulo()); musica.texto(rotuloM());
+      document.querySelectorAll('.ep-viga .ep-campana').forEach((b) => b.classList.toggle('ep-muda', !EP.sonido.activo()));
+    };
     const rotulo = () => (EP.sonido.activo() ? T().sonido_si : T().sonido_no);
     const bot = (texto, tipo, al, semilla) => C().boton(texto, { tipo, ancho: ancho - 44, alto: m.corta ? 54 : 58, al, semilla });
     const seguir = bot(T().seguir, 'principal', () => cerrar(), 7);
     const sonido = bot(rotulo(), 'suave', () => {
       EP.sonido.activo(!EP.sonido.activo());
-      sonido.texto(rotulo());
+      pinta();
       EP.sonido.desbloquear();
       EP.sonido.toca('bien');
-      document.querySelectorAll('.ep-viga .ep-campana').forEach((b) => b.classList.toggle('ep-muda', !EP.sonido.activo()));
     }, 13);
+    const musica = bot(rotuloM(), 'suave', () => { EP.sonido.desbloquear(); EP.musica.activa(!EP.musica.activa()); pinta(); }, 29);
     const taller = bot(T().taller, 'suave', () => {
       const id = EP.pantallaActual() && EP.pantallaActual().id;
       cerrar();
       if (id !== 'encargo') C().alTaller();
     }, 19);
-    const caja = C().panel(raiz, { ancho, x: (m.ancho - ancho) / 2, arriba: 0, semilla: 45, clase: 'p-pausa-caja' }, el('h2', { class: 'p-pregunta', text: T().titulo }), seguir, sonido, taller);
+    const caja = C().panel(raiz, { ancho, x: (m.ancho - ancho) / 2, arriba: 0, semilla: 45, clase: 'p-pausa-caja' }, el('h2', { class: 'p-pregunta', text: T().titulo }), seguir, sonido, musica, taller);
     caja.style.top = Math.round((m.alto - caja.alto) / 2) + 'px';
     P = { raiz, velo, caja, seguir };
     EP.anim.pose(velo, { op: 0 });
