@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escuela de pociones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un juego tranquilo de lectura para segundo de primaria.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAFC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pociones">
+<link rel="manifest" href="juego.webmanifest">
+<link rel="icon" type="image/png" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="stylesheet" href="estilo.css">
+<style>
+#portada{position:fixed;left:0;top:0;right:0;bottom:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#FBFAFC;color:#0A070C;text-align:center;padding:24px}
+#portada h1{margin:0;font:700 40px/1 'Almendra',serif}
+#portada p{margin:0;font:400 19px/1.3 'Andika',sans-serif;max-width:300px}
+#portada i{width:46px;height:46px;background:#40264F;border-radius:50% 50% 46% 54%/55% 50% 50% 45%;animation:portada-gota 1.4s ease-in-out infinite}
+@keyframes portada-gota{0%,100%{transform:scale(.72) rotate(0deg)}50%{transform:scale(1.08) rotate(24deg)}}
+</style>
+</head>
+<body>
+<div id="juego">
+  <div id="capa-fondo" class="ep-capa"></div>
+  <div id="capa-pantalla" class="ep-capa"></div>
+  <div id="capa-etapa" class="ep-capa"></div>
+  <div id="capa-viga" class="ep-capa"></div>
+  <div id="capa-ritual" class="ep-capa"></div>
+  <div id="capa-aviso" class="ep-capa"></div>
+  <div id="capa-mano" class="ep-capa"></div>
+  <div id="capa-transicion" class="ep-capa"></div>
+</div>
+<div id="portada"><h1>Escuela de pociones</h1><i></i><p id="portada-texto">Calentando el caldero…</p></div>
+<script>
+addEventListener('error', function () {
+  var t = document.getElementById('portada-texto');
+  if (t) t.textContent = 'Algo se ha derramado. Cierra la página y vuelve a abrirla.';
+});
+</script>
+<script defer src="js/nucleo/00-ep.js"></script>
+<script defer src="js/nucleo/10-almacen.js"></script>
+<script defer src="js/nucleo/20-nube.js"></script>
+<script defer src="js/nucleo/30-anim.js"></script>
+<script defer src="js/nucleo/40-gestos.js"></script>
+<script defer src="js/nucleo/50-sonido.js"></script>
+<script defer src="js/nucleo/60-trazo.js"></script>
+<script defer src="js/nucleo/70-ui.js"></script>
+<script defer src="js/nucleo/75-viga.js"></script>
+<script defer src="js/nucleo/80-etapa.js"></script>
+<script defer src="js/arte/casitas.js"></script>
+<script defer src="js/arte/clientes.js"></script>
+<script defer src="js/arte/dibujos.js"></script>
+<script defer src="js/arte/escena-datos.js"></script>
+<script defer src="js/arte/frascos.js"></script>
+<script defer src="js/arte/labo.js"></script>
+<script defer src="js/arte/monstruo.js"></script>
+<script defer src="js/arte/montables.js"></script>
+<script defer src="js/arte/muebles.js"></script>
+<script defer src="js/datos/castellano.js"></script>
+<script defer src="js/datos/ingles.js"></script>
+<script defer src="js/datos/labo.js"></script>
+<script defer src="js/datos/mates.js"></script>
+<script defer src="js/datos/medio.js"></script>
+<script defer src="js/datos/recetas.js"></script>
+<script defer src="js/datos/textos.js"></script>
+<script defer src="js/escena/00-respaldo.js"></script>
+<script defer src="js/escena/10-escena.js"></script>
+<script defer src="js/escena/20-rituales.js"></script>
+<script defer src="js/mecanicas/balanza.js"></script>
+<script defer src="js/mecanicas/buscar.js"></script>
+<script defer src="js/mecanicas/collar.js"></script>
+<script defer src="js/mecanicas/colocar.js"></script>
+<script defer src="js/mecanicas/coser.js"></script>
+<script defer src="js/mecanicas/deletrear.js"></script>
+<script defer src="js/mecanicas/formula.js"></script>
+<script defer src="js/mecanicas/letras.js"></script>
+<script defer src="js/mecanicas/medir.js"></script>
+<script defer src="js/mecanicas/monstruo.js"></script>
+<script defer src="js/mecanicas/montar.js"></script>
+<script defer src="js/mecanicas/pescar.js"></script>
+<script defer src="js/mecanicas/pintar.js"></script>
+<script defer src="js/mecanicas/plano.js"></script>
+<script defer src="js/mecanicas/quien.js"></script>
+<script defer src="js/mecanicas/reloj.js"></script>
+<script defer src="js/mecanicas/repartir.js"></script>
+<script defer src="js/mecanicas/rueda.js"></script>
+<script defer src="js/mecanicas/tarros.js"></script>
+<script defer src="js/mecanicas/tijeras.js"></script>
+<script defer src="js/mecanicas/verter.js"></script>
+<script defer src="js/labo/00-regla.js"></script>
+<script defer src="js/labo/05-sonidos.js"></script>
+<script defer src="js/labo/10-pocima.js"></script>
+<script defer src="js/labo/20-escenario.js"></script>
+<script defer src="js/labo/25-actor.js"></script>
+<script defer src="js/labo/30-efectos.js"></script>
+<script defer src="js/labo/gag-aire.js"></script>
+<script defer src="js/labo/gag-baile.js"></script>
+<script defer src="js/labo/gag-chicle.js"></script>
+<script defer src="js/labo/gag-color.js"></script>
+<script defer src="js/labo/gag-doble.js"></script>
+<script defer src="js/labo/gag-estornudo.js"></script>
+<script defer src="js/labo/gag-frio.js"></script>
+<script defer src="js/labo/gag-fuego.js"></script>
+<script defer src="js/labo/gag-gas.js"></script>
+<script defer src="js/labo/gag-gigante.js"></script>
+<script defer src="js/labo/gag-invisible.js"></script>
+<script defer src="js/labo/gag-mini.js"></script>
+<script defer src="js/labo/gag-pelo.js"></script>
+<script defer src="js/labo/gag-pum.js"></script>
+<script defer src="js/labo/gag-salto.js"></script>
+<script defer src="js/labo/gag-voz.js"></script>
+<script defer src="js/pantallas/00-curso.js"></script>
+<script defer src="js/pantallas/cuaderno.js"></script>
+<script defer src="js/pantallas/encargo.js"></script>
+<script defer src="js/pantallas/estanteria.js"></script>
+<script defer src="js/pantallas/fiesta.js"></script>
+<script defer src="js/pantallas/inicio.js"></script>
+<script defer src="js/pantallas/labo.js"></script>
+<script defer src="js/pantallas/lista.js"></script>
+<script defer src="js/pantallas/mayores.js"></script>
+<script defer src="js/pantallas/noche.js"></script>
+<script defer src="js/pantallas/pausa.js"></script>
+<script defer src="js/pantallas/receta.js"></script>
+<script defer src="js/pantallas/teatro.js"></script>
+<script defer src="js/final/90-banco.js"></script>
+<script defer src="js/final/95-arranque.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('guardian.js').catch(function () {}); });
+</script>
+</body>
+</html>

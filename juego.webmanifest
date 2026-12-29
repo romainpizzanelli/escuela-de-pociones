@@ -1,0 +1,31 @@
+{
+ "name": "Escuela de pociones",
+ "short_name": "Pociones",
+ "description": "Un juego tranquilo de lectura para segundo de primaria.",
+ "lang": "es",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FBFAFC",
+ "theme_color": "#FBFAFC",
+ "icons": [
+  {
+   "src": "img/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icono-redondo.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
